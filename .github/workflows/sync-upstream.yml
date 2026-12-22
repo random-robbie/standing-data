@@ -53,8 +53,12 @@ jobs:
         # Checkout main branch
         git checkout main
         
-        # Merge upstream/main into our main
-        git merge upstream/main --no-edit --allow-unrelated-histories
+        # Merge upstream/main into our main.
+        # -X ours: README.md is the fork's own API docs and upstream rewrote
+        # the same file from a different base, so a plain merge conflicts
+        # (exit 1, push never runs) and the fork stays behind forever.
+        # Prefer ours for conflicting hunks only; all data files merge cleanly.
+        git merge upstream/main --no-edit --allow-unrelated-histories -X ours
         
         # Push the changes
         git push origin main
